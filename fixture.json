@@ -1,0 +1,125 @@
+{
+  "timezone": "America/Toronto",
+  "overtimeThresholdHours": 40,
+  "minRestHours": 8,
+  "openShift": {
+    "id": "S-100",
+    "role": "forklift",
+    "start": "2026-10-31 22:00",
+    "end": "2026-11-01 06:00"
+  },
+  "employees": [
+    {
+      "id": "E1",
+      "name": "Ana",
+      "roles": ["forklift", "picker"],
+      "seniorityDate": "2015-03-01",
+      "maxWeeklyHours": 48,
+      "availability": [
+        { "start": "2026-10-31 18:00", "end": "2026-11-01 12:00" }
+      ],
+      "shifts": [
+        { "start": "2026-10-26 08:00", "end": "2026-10-26 16:00" },
+        { "start": "2026-10-27 08:00", "end": "2026-10-27 16:00" },
+        { "start": "2026-10-28 08:00", "end": "2026-10-28 16:00" },
+        { "start": "2026-10-29 08:00", "end": "2026-10-29 16:00" }
+      ]
+    },
+    {
+      "id": "E2",
+      "name": "Ben",
+      "roles": ["forklift"],
+      "seniorityDate": "2018-06-15",
+      "maxWeeklyHours": 48,
+      "availability": [
+        { "start": "2026-10-31 18:00", "end": "2026-11-01 12:00" }
+      ],
+      "shifts": [
+        { "start": "2026-10-26 08:00", "end": "2026-10-26 16:00" },
+        { "start": "2026-10-27 08:00", "end": "2026-10-27 16:00" },
+        { "start": "2026-10-28 08:00", "end": "2026-10-28 16:00" }
+      ]
+    },
+    {
+      "id": "E3",
+      "name": "Chen",
+      "roles": ["forklift"],
+      "seniorityDate": "2012-01-10",
+      "maxWeeklyHours": 48,
+      "availability": [
+        { "start": "2026-10-31 18:00", "end": "2026-11-01 12:00" }
+      ],
+      "shifts": [
+        { "start": "2026-10-31 08:00", "end": "2026-10-31 16:00" }
+      ]
+    },
+    {
+      "id": "E4",
+      "name": "Dee",
+      "roles": ["picker"],
+      "seniorityDate": "2014-07-20",
+      "maxWeeklyHours": 48,
+      "availability": [
+        { "start": "2026-10-31 18:00", "end": "2026-10-31 23:00" }
+      ],
+      "shifts": []
+    },
+    {
+      "id": "E5",
+      "name": "Eli",
+      "roles": ["forklift"],
+      "seniorityDate": "2018-06-15",
+      "maxWeeklyHours": 48,
+      "availability": [
+        { "start": "2026-10-31 18:00", "end": "2026-11-01 12:00" }
+      ],
+      "shifts": [
+        { "start": "2026-10-26 08:00", "end": "2026-10-26 16:00" },
+        { "start": "2026-10-27 08:00", "end": "2026-10-27 16:00" }
+      ]
+    },
+    {
+      "id": "E6",
+      "name": "Fay",
+      "roles": ["forklift"],
+      "seniorityDate": "2010-05-05",
+      "maxWeeklyHours": 40,
+      "availability": [
+        { "start": "2026-10-31 18:00", "end": "2026-11-01 12:00" }
+      ],
+      "shifts": [
+        { "start": "2026-10-26 08:00", "end": "2026-10-26 16:00" },
+        { "start": "2026-10-27 08:00", "end": "2026-10-27 16:00" },
+        { "start": "2026-10-28 08:00", "end": "2026-10-28 16:00" },
+        { "start": "2026-10-29 08:00", "end": "2026-10-29 16:00" }
+      ]
+    },
+    {
+      "id": "E7",
+      "name": "Gus",
+      "roles": ["forklift"],
+      "seniorityDate": "2020-02-02",
+      "maxWeeklyHours": 48,
+      "availability": [
+        { "start": "2026-10-31 18:00", "end": "2026-11-01 12:00" }
+      ],
+      "shifts": [
+        { "start": "2026-10-26 08:00", "end": "2026-10-26 16:00" },
+        { "start": "2026-11-01 14:00", "end": "2026-11-01 22:00" }
+      ]
+    },
+    {
+      "id": "E8",
+      "name": "Hana",
+      "roles": ["forklift"],
+      "seniorityDate": "2016-09-09",
+      "maxWeeklyHours": 48,
+      "availability": [
+        { "start": "2026-10-31 18:00", "end": "2026-11-01 12:00" }
+      ],
+      "shifts": [
+        { "start": "2026-11-01 05:00", "end": "2026-11-01 13:00" }
+      ]
+    }
+  ]
+}
