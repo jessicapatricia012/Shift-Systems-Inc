@@ -6,6 +6,7 @@ import type {
   OpenShift,
   Shift,
 } from './types';
+import type { TimeRange } from './time';
 import { clipToWeek, elapsedHours, getWeekBounds, parseWallClock } from './time';
 
 function parseShift(shift: Shift, timezone: string) {
@@ -13,6 +14,14 @@ function parseShift(shift: Shift, timezone: string) {
     start: parseWallClock(shift.start, timezone),
     end: parseWallClock(shift.end, timezone),
   };
+}
+
+export function weeklyHoursBefore(employee: Employee, fixture: Fixture, week: TimeRange): number {
+  return employee.shifts.reduce((total, shift) => {
+    const clipped = clipToWeek(parseShift(shift, fixture.timezone), week);
+
+    return clipped === null ? total : total + elapsedHours(clipped.start, clipped.end);
+  }, 0);
 }
 
 export function overlaps(first: Shift, second: Shift, timezone: string): boolean {
@@ -100,14 +109,10 @@ export function getReasons(employee: Employee, fixture: Fixture): EligibilityRea
 
   const openStart = parseWallClock(openShift.start, timezone);
   const week = getWeekBounds(openStart);
-  const weeklyHoursBefore = employee.shifts.reduce((total, shift) => {
-    const clipped = clipToWeek(parseShift(shift, timezone), week);
-
-    return clipped === null ? total : total + elapsedHours(clipped.start, clipped.end);
-  }, 0);
+  const hoursBefore = weeklyHoursBefore(employee, fixture, week);
   const clippedOpenShift = clipToWeek(parseShift(openShift, timezone), week);
   const weeklyHoursAfter =
-    weeklyHoursBefore +
+    hoursBefore +
     (clippedOpenShift === null ? 0 : elapsedHours(clippedOpenShift.start, clippedOpenShift.end));
 
   if (weeklyHoursAfter > employee.maxWeeklyHours) {

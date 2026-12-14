@@ -1,5 +1,5 @@
 import { clipToWeek, elapsedHours, getWeekBounds, parseWallClock } from './time';
-import { getReasons } from './eligibility';
+import { getReasons, weeklyHoursBefore } from './eligibility';
 import { compareEligible, sortIneligible } from './ranking';
 import type {
   Fixture,
@@ -10,22 +10,6 @@ import type {
 
 interface EligibleCandidate extends RankedEligibleEmployee {
   weeklyHoursAfter: number;
-}
-
-function weeklyHoursBefore(
-  employee: Fixture['employees'][number],
-  fixture: Fixture,
-  week: ReturnType<typeof getWeekBounds>,
-): number {
-  return employee.shifts.reduce((total, shift) => {
-    const interval = {
-      start: parseWallClock(shift.start, fixture.timezone),
-      end: parseWallClock(shift.end, fixture.timezone),
-    };
-    const clipped = clipToWeek(interval, week);
-
-    return clipped === null ? total : total + elapsedHours(clipped.start, clipped.end);
-  }, 0);
 }
 
 export function computeOfferQueue(fixture: Fixture): OfferQueueResult {
