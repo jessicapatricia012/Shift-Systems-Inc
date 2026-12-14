@@ -1,15 +1,34 @@
-import type {
-  IneligibleEmployee,
-  RankedEligibleEmployee,
-} from './types';
+import type { IneligibleEmployee, RankedEligibleEmployee } from './types';
 
 export function compareEligible(
   first: RankedEligibleEmployee,
   second: RankedEligibleEmployee,
 ): number {
-  throw new Error('not implemented');
+  if (first.overtime !== second.overtime) {
+    return first.overtime ? 1 : -1;
+  }
+
+  if (first.seniorityDate !== second.seniorityDate) {
+    return first.seniorityDate < second.seniorityDate ? -1 : 1;
+  }
+
+  if (first.weeklyHoursBefore !== second.weeklyHoursBefore) {
+    return first.weeklyHoursBefore - second.weeklyHoursBefore;
+  }
+
+  if (first.employeeId !== second.employeeId) {
+    return first.employeeId < second.employeeId ? -1 : 1;
+  }
+
+  return 0;
 }
 
 export function sortIneligible<T extends IneligibleEmployee>(employees: T[]): T[] {
-  throw new Error('not implemented');
+  return [...employees].sort((first, second) => {
+    if (first.employeeId === second.employeeId) {
+      return 0;
+    }
+
+    return first.employeeId < second.employeeId ? -1 : 1;
+  });
 }
