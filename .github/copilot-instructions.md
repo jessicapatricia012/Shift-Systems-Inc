@@ -27,3 +27,7 @@
 
 ## AI log
 - After generating or changing code, append one line to `AI_LOG.md`: time, what you produced, any assumption made. Append only. Never edit or delete existing entries. Never write a verdict (kept/edited/discarded) or claim a bug was found. I add those myself.
+
+## Structure
+- Source in `src/rules/` (types, time, eligibility, ranking, offer-queue). One test file per module in `src/rules/tests/`, named `<module>.spec.ts`.
+- Full-fixture tests go in `tests/offer-queue.integration.spec.ts`. Expected values are hand-derived, never copied from the code's output.
