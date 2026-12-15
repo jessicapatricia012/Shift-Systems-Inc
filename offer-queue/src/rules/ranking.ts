@@ -1,5 +1,11 @@
 import type { IneligibleEmployee, RankedEligibleEmployee } from './types';
 
+const employeeIdCollator = new Intl.Collator('en', { numeric: true });
+
+function compareEmployeeIds(first: string, second: string): number {
+  return employeeIdCollator.compare(first, second);
+}
+
 export function compareEligible(
   first: RankedEligibleEmployee,
   second: RankedEligibleEmployee,
@@ -17,7 +23,7 @@ export function compareEligible(
   }
 
   if (first.employeeId !== second.employeeId) {
-    return first.employeeId < second.employeeId ? -1 : 1;
+    return compareEmployeeIds(first.employeeId, second.employeeId);
   }
 
   return 0;
@@ -29,6 +35,6 @@ export function sortIneligible<T extends IneligibleEmployee>(employees: T[]): T[
       return 0;
     }
 
-    return first.employeeId < second.employeeId ? -1 : 1;
+    return compareEmployeeIds(first.employeeId, second.employeeId);
   });
 }

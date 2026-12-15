@@ -63,16 +63,16 @@ describe('ranking rules', () => {
     ).toBeLessThan(0);
   });
 
-  it('uses ascending employee id when all earlier keys tie', () => {
+  it('uses numeric-aware ascending employee id when all earlier keys tie', () => {
     expect(
       compareEligible(
         candidate({
-          employeeId: 'E2',
+          employeeId: 'E10',
           seniorityDate: '2020-01-01',
           weeklyHoursBefore: 16,
         }),
         candidate({
-          employeeId: 'E1',
+          employeeId: 'E2',
           seniorityDate: '2020-01-01',
           weeklyHoursBefore: 16,
         }),
@@ -80,17 +80,17 @@ describe('ranking rules', () => {
     ).toBeGreaterThan(0);
   });
 
-  it('sorts ineligible employees by id ascending', () => {
+  it('sorts ineligible employees by numeric-aware id ascending', () => {
     const employees: IneligibleEmployee[] = [
       { employeeId: 'E8', reasons: ['OVERLAP'] },
-      { employeeId: 'E3', reasons: ['INSUFFICIENT_REST'] },
-      { employeeId: 'E4', reasons: ['NOT_QUALIFIED'] },
+      { employeeId: 'E10', reasons: ['INSUFFICIENT_REST'] },
+      { employeeId: 'E2', reasons: ['NOT_QUALIFIED'] },
     ];
 
     expect(sortIneligible(employees).map(({ employeeId }) => employeeId)).toEqual([
-      'E3',
-      'E4',
+      'E2',
       'E8',
+      'E10',
     ]);
   });
 });
