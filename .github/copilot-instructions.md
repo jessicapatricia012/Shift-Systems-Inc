@@ -23,6 +23,7 @@
 ## Tests
 - Write the failing test before the implementation.
 - One test per rule, plus boundary tests: exactly on the boundary passes, one minute past fails.
+- When making changes, run the existing app tests and check for outdated expectations. Update tests only to reflect intended behavior. <!-- added after Copilot left an outdated test to fail -->
 - When the spec is ambiguous, do not guess silently. State the assumption in a code comment and tell me.
 
 ## AI log
