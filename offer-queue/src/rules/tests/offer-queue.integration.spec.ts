@@ -1,6 +1,6 @@
 import { computeOfferQueue } from '../offer-queue';
 import type { Employee, Fixture, Shift } from '../types';
-import fixtureData from '../../../../fixture.json';
+import fixtureData from '../../../public/fixture.json';
 
 const fixture = fixtureData as Fixture;
 
