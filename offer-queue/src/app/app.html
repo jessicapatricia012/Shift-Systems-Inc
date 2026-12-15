@@ -1,0 +1,128 @@
+<main class="page-shell">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Warehouse staffing</p>
+      <h1>Open shift offer queue</h1>
+    </div>
+
+    @if (result(); as queue) {
+      <div class="shift-summary" aria-label="Open shift details">
+        <div>
+          <span>Shift</span>
+          <strong>{{ queue.shiftId }}</strong>
+        </div>
+        <div>
+          <span>Shift length</span>
+          <strong>{{ queue.shiftHours }} hours</strong>
+        </div>
+      </div>
+    }
+  </header>
+
+  @if (loading()) {
+    <p class="notice" role="status">Loading shift and employee details...</p>
+  }
+
+  @if (errorMessage(); as message) {
+    <p class="error-message" role="alert">{{ message }}</p>
+  }
+
+  @if (result(); as queue) {
+    <section class="queue-section" aria-labelledby="eligible-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Offer order</p>
+          <h2 id="eligible-heading">Eligible employees</h2>
+        </div>
+      </div>
+
+      @if (queue.eligible.length === 0) {
+        <p class="empty-state">No employees are eligible for this shift.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Employee</th>
+                <th scope="col">Weekly hours after</th>
+                <th scope="col">Overtime</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (employee of queue.eligible; track employee.employeeId) {
+                <tr>
+                  <td class="rank-cell">{{ employee.rank }}</td>
+                  <td>
+                    <span class="employee-name">
+                      {{ employeeNames()[employee.employeeId] ?? 'Unknown employee' }}
+                    </span>
+                    <span class="employee-id">{{ employee.employeeId }}</span>
+                  </td>
+                  <td>{{ employee.weeklyHoursAfter }}</td>
+                  <td>
+                    @if (employee.overtime) {
+                      <span class="overtime-label">Overtime</span>
+                    } @else {
+                      <span class="no-overtime">No</span>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+
+    <section class="queue-section" aria-labelledby="excluded-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Eligibility results</p>
+          <h2 id="excluded-heading">Excluded employees</h2>
+        </div>
+      </div>
+
+      @if (queue.ineligible.length === 0) {
+        <p class="empty-state">No employees were excluded.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Employee</th>
+                <th scope="col">Reasons</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (employee of queue.ineligible; track employee.employeeId) {
+                <tr>
+                  <td>
+                    <span class="employee-name">
+                      {{ employeeNames()[employee.employeeId] ?? 'Unknown employee' }}
+                    </span>
+                    <span class="employee-id">{{ employee.employeeId }}</span>
+                  </td>
+                  <td>
+                    <ul class="reason-list">
+                      @for (reason of employee.reasons; track reason) {
+                        <li>
+                          <code>{{ reason }}</code>
+                        </li>
+                      }
+                    </ul>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+
+    <details class="raw-result">
+      <summary>View raw result JSON</summary>
+      <pre>{{ queue | json }}</pre>
+    </details>
+  }
+</main>
