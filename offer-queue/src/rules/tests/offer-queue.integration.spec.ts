@@ -66,6 +66,36 @@ describe('offer queue integration', () => {
     });
   });
 
+  it('uses the seven-hour spring DST shift for weekly hours and eligibility', () => {
+    const shifts = [
+      { start: '2026-03-02 08:00', end: '2026-03-02 16:00' },
+      { start: '2026-03-03 08:00', end: '2026-03-03 16:00' },
+      { start: '2026-03-04 08:00', end: '2026-03-04 16:00' },
+      { start: '2026-03-05 08:00', end: '2026-03-05 16:00' },
+    ];
+    const availability = [{ start: '2026-03-07 22:00', end: '2026-03-08 06:00' }];
+    const springFixture: Fixture = {
+      ...fixture,
+      openShift: {
+        id: 'S-SPRING',
+        role: 'forklift',
+        start: '2026-03-07 22:00',
+        end: '2026-03-08 06:00',
+      },
+      employees: [
+        { ...employeeForHours('E39', '2020-01-01', shifts), maxWeeklyHours: 39, availability },
+        { ...employeeForHours('E38', '2020-01-01', shifts), maxWeeklyHours: 38, availability },
+      ],
+    };
+
+    expect(computeOfferQueue(springFixture)).toEqual({
+      shiftId: 'S-SPRING',
+      shiftHours: 7,
+      eligible: [{ rank: 1, employeeId: 'E39', weeklyHoursAfter: 39, overtime: false }],
+      ineligible: [{ employeeId: 'E38', reasons: ['OVER_MAX_HOURS'] }],
+    });
+  });
+
   it('marks exactly 40 weekly hours as non-overtime and 41 as overtime', () => {
     const fixtureAtOvertimeBoundary: Fixture = {
       ...fixture,

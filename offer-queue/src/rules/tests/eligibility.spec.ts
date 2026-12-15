@@ -111,6 +111,31 @@ describe('eligibility rules', () => {
     ).toBe(false);
   });
 
+  it('checks the rest boundary using elapsed hours across the spring DST change', () => {
+    const springOpenShift: OpenShift = {
+      ...openShift,
+      start: '2026-03-08 06:00',
+      end: '2026-03-08 14:00',
+    };
+
+    expect(
+      hasInsufficientRest(
+        [shift('2026-03-07 14:00', '2026-03-07 22:00')],
+        springOpenShift,
+        7,
+        timezone,
+      ),
+    ).toBe(false);
+    expect(
+      hasInsufficientRest(
+        [shift('2026-03-07 14:01', '2026-03-07 22:01')],
+        springOpenShift,
+        7,
+        timezone,
+      ),
+    ).toBe(true);
+  });
+
   it('reports an overlapping shift without also reporting insufficient rest', () => {
     const employeeWithOverlap = employee({
       shifts: [shift('2026-10-31 21:00', '2026-10-31 23:00')],
